@@ -1,0 +1,32 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { font-family: Arial, sans-serif; background: #1e1b4b; color: white; padding: 24px 16px; }
+main { max-width: 440px; margin: auto; text-align: center; }
+
+.controls { display: flex; gap: 8px; margin: 18px 0; }
+select, button { padding: 10px; border: none; border-radius: 6px; font-size: 15px; }
+select { flex: 1; }
+#restart { background: #f59e0b; cursor: pointer; }
+
+.stats { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+
+#board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+
+.card { aspect-ratio: 1; background: none; padding: 0; cursor: pointer; perspective: 600px; }
+
+/* The inner box rotates to show the other side */
+.inner {
+  display: block; position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d; transition: transform 0.4s;
+}
+.card.flipped .inner { transform: rotateY(180deg); }
+
+.front, .back {
+  position: absolute; inset: 0; display: flex; justify-content: center; align-items: center;
+  border-radius: 10px; font-size: 34px; backface-visibility: hidden;
+}
+.front { background: #6366f1; color: white; }
+.back { background: white; transform: rotateY(180deg); }
+.card.matched .back { background: #86efac; }
+
+#message { margin-top: 18px; font-size: 18px; }
